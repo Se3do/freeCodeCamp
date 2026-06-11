@@ -275,11 +275,24 @@ describe('settingRoutes', () => {
         expect(res.status).toBe(302);
       });
 
-      // TODO(Post-MVP): there's no need to keep the auth token around if,
-      // somehow, the user is missing
-      test.todo(
-        'should delete the auth token if there is no user associated with it'
-      );
+      test('should delete the orphaned auth token if the user does not exist', async () => {
+        const res = await superGet(
+          `/confirm-email?email=${encodedEmail}&token=${tokenWithMissingUser}`
+        );
+
+        expect(res.headers.location).toBe(
+          `${HOME_LOCATION}?` + formatMessage(defaultErrorMessage)
+        );
+        expect(res.status).toBe(302);
+
+        // Verify orphaned token was cleaned up
+        const deletedToken =
+          await fastifyTestInstance.prisma.authToken.findUnique({
+            where: { id: tokenWithMissingUser }
+          });
+
+        expect(deletedToken).toBeNull();
+      });
 
       test('should reject requests when the email param is different from user.newEmail', async () => {
         await fastifyTestInstance.prisma.user.update({

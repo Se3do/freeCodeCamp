@@ -901,7 +901,13 @@ export const settingRedirectRoutes: FastifyPluginCallbackTypebox = (
         where: { id: authToken.userId }
       });
 
-      if (targetUser?.id !== req.user?.id) {
+      if (!targetUser) {
+        logger.warn('Orphaned auth token: user not found. Deleting token.');
+        await deleteAuthToken(fastify, { id: authToken.id });
+        return reply.redirectWithMessage(origin, redirectMessage);
+      }
+
+      if (targetUser.id !== req.user?.id) {
         logger.warn('Target user does not match signed in user');
         return reply.redirectWithMessage(origin, redirectMessage);
       }
