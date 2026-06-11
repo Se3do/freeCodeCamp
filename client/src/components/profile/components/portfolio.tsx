@@ -21,6 +21,7 @@ import { hasProtocolRE } from '../../../utils';
 import { FullWidthRow, interleave } from '../../helpers';
 import BlockSaveButton from '../../helpers/form/block-save-button';
 import SectionHeader from '../../settings/section-header';
+import { byId, notById } from '../utils/array-utils';
 import { updateMyPortfolio } from '../../../redux/settings/actions';
 
 type PortfolioProps = {
@@ -52,9 +53,6 @@ function createEmptyPortfolioItem(): PortfolioProjectData {
     image: ''
   };
 }
-
-const byId = (id: string) => (p: PortfolioProjectData) => p.id === id;
-const notById = (id: string) => (p: PortfolioProjectData) => p.id !== id;
 
 const PortfolioSettings = (props: PortfolioProps) => {
   const {

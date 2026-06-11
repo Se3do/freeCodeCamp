@@ -20,6 +20,7 @@ import { updateMyExperience } from '../../../redux/settings/actions';
 import { FullWidthRow, interleave } from '../../helpers';
 import BlockSaveButton from '../../helpers/form/block-save-button';
 import SectionHeader from '../../settings/section-header';
+import { byId, notById } from '../utils/array-utils';
 
 type ExperienceProps = {
   autoAdd?: boolean;
@@ -94,9 +95,6 @@ function createEmptyExperienceItem(): ExperienceData {
     description: ''
   };
 }
-
-const byId = (id: string) => (exp: ExperienceData) => exp.id === id;
-const notById = (id: string) => (exp: ExperienceData) => exp.id !== id;
 
 const ExperienceSettings = (props: ExperienceProps) => {
   const {
